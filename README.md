@@ -1,8 +1,10 @@
-# dsh-chat-lite-preset
+# dsh-preset-chat-lite
 
 DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设选择器中添加「精简版聊天」，只保留对话与上下文压缩，不加载联网工具，也不向模型提供任何工具。
 
-> **v1.0.1（2026-12-19）适配 DSH 0.3.0-rc.4**：首个公开交付版本，补齐包标识、许可、图标、插件页双语说明与发布校验；预设仍为纯声明配置，不包含 Host/Client 运行时代码。
+> **分类：声明式 Agent 预设包（无 Host/Client 代码）· 会话与消息（`session`）**
+>
+> **v2.0.0（2026-12-19）适配 DSH 0.3.0-rc.4**：按包类型统一命名为 `@feverZHONG/dsh-preset-chat-lite`，与仓库和插件目录同名；预设 id `chat-lite`、Loader 行 `preset-chat-lite` 与显示名保持不变，功能与已有会话不受影响，旧安装需移除后按新标识重装。
 >
 > 预设 id `chat-lite` · Loader 行 `preset-chat-lite` · 原生工具白名单为空
 
@@ -18,11 +20,11 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 ## 快速开始
 
 1. 获取本仓库到本地目录。
-2. 在 DSH Desktop 打开 **Plugins** 页面，选择 **Add plugin**，指向 `dsh-chat-lite-preset` 所在目录；或在 Agent 会话中通过 `plugin_manager` 的 `install_bundle` 安装该绝对路径。
+2. 在 DSH Desktop 打开 **Plugins** 页面，选择 **Add plugin**，指向 `dsh-preset-chat-lite` 所在目录；或在 Agent 会话中通过 `plugin_manager` 的 `install_bundle` 安装该绝对路径。
 3. 确认 **Plugins** 页面中的 `Chat lite preset` /「精简版聊天预设」条目已启用；DSH 重载后不需要重启会话。
 4. 新建会话，在预设选择器中选择 **精简版聊天**。已有会话不会切换预设，默认预设也不会被自动修改。
 
-若插件页仍显示旧的 `@local/...` 条目，先在 **Plugins** 页面移除旧 bundle，再重新安装本目录。
+若插件页仍显示旧的 `@local/...` 或 `@feverZHONG/dsh-chat-lite-preset` 条目，先在 **Plugins** 页面移除旧 bundle，再重新安装本目录。
 
 | 入口 | 用途 |
 |:-----|:-----|
@@ -50,7 +52,7 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 
 | 项目 | 说明 |
 |:-----|:-----|
-| 包标识 | `@feverZHONG/dsh-chat-lite-preset` |
+| 包标识 | `@feverZHONG/dsh-preset-chat-lite` |
 | 运行版本 | DSH 0.3.0-rc.4 |
 | `engines.dsh` | `^0.3.0-rc.4` |
 | 包类型 | 纯声明式 Agent 预设 bundle（无 Host/Client 代码） |

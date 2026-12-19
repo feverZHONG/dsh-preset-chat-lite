@@ -1,8 +1,15 @@
 {
-  "name": "@feverZHONG/dsh-chat-lite-preset",
-  "version": "1.0.1",
+  "name": "@feverZHONG/dsh-preset-chat-lite",
+  "version": "2.0.0",
   "private": true,
-  "description": "添加“精简版聊天”Agent 预设：只保留纯对话与上下文压缩，关闭联网搜索、网页抓取和全部工具调用。",
+  "description": "DSH 声明式 Agent 预设包：添加“精简版聊天”预设，只保留纯对话与上下文压缩，关闭联网搜索、网页抓取和全部工具调用。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "agent-preset",
+    "preset",
+    "chat"
+  ],
   "license": "MIT",
   "type": "module",
   "exports": {
