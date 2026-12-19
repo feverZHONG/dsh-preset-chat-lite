@@ -8,6 +8,12 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 >
 > 预设 id `chat-lite` · Loader 行 `preset-chat-lite` · 原生工具白名单为空
 
+## 效果图
+
+![精简版聊天功能示意：在新建会话的预设选择中启用纯对话模式，只保留对话与上下文压缩，不加载联网工具也不提供工具调用](https://raw.githubusercontent.com/feverZHONG/dsh-preset-chat-lite/main/docs/images/feature-overview.png)
+
+*功能示意图，非实际界面截图；实际界面和配色以安装后的 DSH 为准。*
+
 ## 功能特性
 
 - **纯对话预设**：新增「精简版聊天」，不替代内置 `chat` 或任何默认预设；已有会话继续使用原组成。
