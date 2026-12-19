@@ -1,0 +1,40 @@
+# 精简版聊天预设：基于内置 chat 预设，移除联网工具并显式关闭全部工具调用。
+# 修改后需在插件管理中重新安装，新建会话并选择“精简版聊天”即可生效。
+- insert:
+    - id: preset-chat-lite
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: chat-lite
+        name: 精简版聊天
+        description: 仅保留纯对话：关闭联网搜索、网页抓取和全部工具调用。
+        order: 6
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                该助手为DeepSeek，由深度求索公司创造。当前为精简版聊天模式：未启用联网搜索、网页抓取或其他工具，无法访问互联网或执行操作。请仅基于对话内容和已有知识回答；对于无法核实或需要实时信息的问题，请明确说明。
+              complete: true
+              includeRuntimeContext: false
+          - id: optional-working-directory-context
+            name: '@deepseek-ai/dsh-working-directory-context'
+            config:
+              required: false
+          - id: latest-reminder
+            name: '@deepseek-ai/dsh-latest-reminder'
+          # 空的 allow 列表让该预设不向模型提供任何工具，
+          # 同时不加载 tool-web，因此不存在 web_search 或 web_fetch。
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow: []
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'

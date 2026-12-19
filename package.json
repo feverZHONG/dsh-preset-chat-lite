@@ -1,0 +1,28 @@
+{
+  "name": "@feverZHONG/dsh-chat-lite-preset",
+  "version": "1.0.1",
+  "private": true,
+  "description": "添加“精简版聊天”Agent 预设：只保留纯对话与上下文压缩，关闭联网搜索、网页抓取和全部工具调用。",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "LICENSE-DOCS"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

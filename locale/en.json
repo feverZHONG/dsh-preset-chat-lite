@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chat lite preset",
+    "description": "Adds the “Chat lite” Agent preset: a conversation-only mode with context compaction. It does not load web tools or expose any model-callable tools. Pick it when starting a new session; existing sessions and the default preset are left unchanged."
+  }
+}

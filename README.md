@@ -1,0 +1,90 @@
+# dsh-chat-lite-preset
+
+DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设选择器中添加「精简版聊天」，只保留对话与上下文压缩，不加载联网工具，也不向模型提供任何工具。
+
+> **v1.0.1（2026-12-19）适配 DSH 0.3.0-rc.4**：首个公开交付版本，补齐包标识、许可、图标、插件页双语说明与发布校验；预设仍为纯声明配置，不包含 Host/Client 运行时代码。
+>
+> 预设 id `chat-lite` · Loader 行 `preset-chat-lite` · 原生工具白名单为空
+
+## 功能特性
+
+- **纯对话预设**：新增「精简版聊天」，不替代内置 `chat` 或任何默认预设；已有会话继续使用原组成。
+- **没有联网工具**：子插件列表不加载 `@deepseek-ai/dsh-tool-web`，因此不提供 `web_search` 或 `web_fetch`。
+- **没有可调用工具**：保留 `@deepseek-ai/dsh-tool-registry-native` 并显式配置 `allow: []`；其他宿主或插件贡献的工具也不会进入该预设。
+- **精简系统提示**：`persona` 使用专用前缀，`complete: true` 与 `includeRuntimeContext: false` 只保留该模式的系统提示。
+- **保留上下文压缩**：`compaction` 组加载 `compaction-basic` 与 `command-compact`，长对话可压缩，聊天记录里的上下文继续有效。
+- **插件页可识别**：提供中英文标题和说明、独立 SVG 图标与完整许可，安装后在 **Plugins** 页面可见；详情页直接使用本 README。
+
+## 快速开始
+
+1. 获取本仓库到本地目录。
+2. 在 DSH Desktop 打开 **Plugins** 页面，选择 **Add plugin**，指向 `dsh-chat-lite-preset` 所在目录；或在 Agent 会话中通过 `plugin_manager` 的 `install_bundle` 安装该绝对路径。
+3. 确认 **Plugins** 页面中的 `Chat lite preset` /「精简版聊天预设」条目已启用；DSH 重载后不需要重启会话。
+4. 新建会话，在预设选择器中选择 **精简版聊天**。已有会话不会切换预设，默认预设也不会被自动修改。
+
+若插件页仍显示旧的 `@local/...` 条目，先在 **Plugins** 页面移除旧 bundle，再重新安装本目录。
+
+| 入口 | 用途 |
+|:-----|:-----|
+| 新会话 → 预设选择器 → **精简版聊天** | 以纯对话、无工具的方式开始新会话 |
+| **Plugins** → Chat lite preset /「精简版聊天预设」 | 查看说明、启用或停用 bundle |
+| 会话内 `/compact` 命令 | 手动触发上下文压缩；自动压缩由 `compaction-basic` 提供 |
+
+## 工具面与边界
+
+| 能力 | 精简版聊天 | 实现 |
+|:-----|:-----------|:-----|
+| `web_search` | 不提供 | 不加载 `@deepseek-ai/dsh-tool-web` |
+| `web_fetch` | 不提供 | 不加载 `@deepseek-ai/dsh-tool-web`；该插件默认抓取为开启，因此不能只设 `search: false` |
+| 文件、Shell、子代理等其他模型工具 | 不提供 | 原生注册表 `allow: []` 拦截所有可见工具 |
+| 模型提供商 | 由 DSH 当前配置决定 | 预设不保存密钥或修改模型设置 |
+| 上下文压缩 | 提供 | `compaction-basic` 自动压缩与 `command-compact` 手动命令 |
+
+- `persona.complete: true` 只压缩系统提示，不会禁用工具；「无工具」由插件组成和空 `allow` 白名单保证。
+- 该预设不使用工具调用，但回答仍由 DSH 配置的模型服务生成；需要实时信息或无法核实的问题会明确说明无法联网核实。
+- 把本 bundle 从某个已有会话中禁用或移除不会改写该会话保存的记录；如需纯聊天体验，请新建会话后选择本预设。
+
+## 安装与兼容
+
+> 本包通过 DSH **Plugins** 页面或 `plugin_manager` 安装本地目录，不发布到 npm。仓库只包含声明与展示资源，不需要构建，也没有运行时入口或第三方依赖。
+
+| 项目 | 说明 |
+|:-----|:-----|
+| 包标识 | `@feverZHONG/dsh-chat-lite-preset` |
+| 运行版本 | DSH 0.3.0-rc.4 |
+| `engines.dsh` | `^0.3.0-rc.4` |
+| 包类型 | 纯声明式 Agent 预设 bundle（无 Host/Client 代码） |
+| 预设 id／显示名 | `chat-lite`／精简版聊天 |
+| Loader 行 | `preset-chat-lite` → `@deepseek-ai/dsh-agent-preset` |
+| 网络与工具 | 不加载 `dsh-tool-web`；原生工具注册表 `allow: []` |
+| 默认预设 | 不修改；安装后仅新增一个可选项 |
+| 本地路由 | 无 |
+
+编辑或安装前请核对 `engines.dsh` 与正在运行的 DSH 版本；升级 DSH 后重新运行交付校验，并确认预设行仍为 `enabled: true`、`fiberPhase: "active"`。
+
+## 架构
+
+- **包清单**（`package.json`）：声明 `dsh.bundle.patch`、`engines.dsh`、包名、许可证与发布文件；通过 `exports` 暴露 locale 和图标供插件页读取。
+- **组合声明**（`cordis.patch.yml`）：用 `insert` 添加 `@deepseek-ai/dsh-agent-preset`；`config.plugins` 定义实际装载的子插件。
+- **运行时组成**：`persona`、`optional-working-directory-context`、`latest-reminder`、`tool-registry-native`（`allow: []`）与 `compaction` 组；压缩组包含 `compaction-basic`、`command-compact`。
+- **展示资源**：`locale/en.json`、`locale/zh.json` 提供插件页 `meta.title` 与 `meta.description`；`icon.svg` 是原创 36×36 线性图标。
+- **许可与文档**：`README.md`、`LICENSE`（MIT）与 `LICENSE-DOCS`（CC BY 4.0）；本包没有 Host/Client 模块，所有内置插件由 DSH 自己提供和加载。
+
+## 开发与校验
+
+本包不需要构建或执行测试脚本。修改 `package.json` 或 `cordis.patch.yml` 后，应在 DSH 中重新安装／重载，并新建会话确认预设选择器、工具列表与压缩行为。
+
+维护者可借助 `dsh-workspace-tools` 的插件交付 CLI 做只读校验：`validate` 会检查声明、`config.id`、重复 id、真实包名、工具面和发布元数据；`plugin-runtime.mjs` 会检查本机 profile 链接与已安装版本。实际是否激活、GUI 是否显示仍以 DSH 实时查询为准。
+
+## 许可
+
+**双许可**——声明配置与文档分开：
+
+- **包清单、声明配置、locale 与图标**（`package.json`、`cordis.patch.yml`、`locale/`、`icon.svg`）：**MIT**，保留版权声明即可使用、修改和再发行。
+- **文档**（本 README）：**[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**，可自由使用、改编和商用，但需署名（莉娅 / [@feverZHONG](https://github.com/feverZHONG)）并注明来源。
+
+许可全文见仓库根目录的 `LICENSE` 与 `LICENSE-DOCS`。
+
+---
+
+*莉娅（[@feverZHONG](https://github.com/feverZHONG)）· 精简模式，专注对话*
