@@ -1,4 +1,4 @@
-# 精简版聊天预设：基于内置 chat 预设，移除联网工具并显式关闭全部工具调用。
+# 精简版聊天预设：基于内置 chat 预设，移除联网工具、日期/平台提醒并显式关闭全部工具调用。
 # 修改后需在插件管理中重新安装，新建会话并选择“精简版聊天”即可生效。
 - insert:
     - id: preset-chat-lite
@@ -20,10 +20,9 @@
             name: '@deepseek-ai/dsh-working-directory-context'
             config:
               required: false
-          - id: latest-reminder
-            name: '@deepseek-ai/dsh-latest-reminder'
           # 空的 allow 列表让该预设不向模型提供任何工具，
-          # 同时不加载 tool-web，因此不存在 web_search 或 web_fetch。
+          # 同时不加载 tool-web 或 latest-reminder，因此没有联网工具，
+          # 也不会每轮附加日期、星期、平台或语言提醒。
           - id: tool-registry-native
             name: '@deepseek-ai/dsh-tool-registry-native'
             config:

@@ -4,6 +4,8 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 
 > **分类：声明式 Agent 预设包（无 Host/Client 代码）· 会话与消息（`session`）**
 >
+> **v2.1.0（2026-12-20）隐私收敛**：移除 `latest-reminder`，不再每轮向模型附加日期、星期、平台或语言元数据；仅保留对话、专用系统提示与上下文压缩。仍未引入任何可执行代码或第三方依赖。
+>
 > **v2.0.0（2026-12-19）适配 DSH 0.3.0-rc.4**：按包类型统一命名为 `@feverZHONG/dsh-preset-chat-lite`，与仓库和插件目录同名；预设 id `chat-lite`、Loader 行 `preset-chat-lite` 与显示名保持不变，功能与已有会话不受影响，旧安装需移除后按新标识重装。
 >
 > 预设 id `chat-lite` · Loader 行 `preset-chat-lite` · 原生工具白名单为空
@@ -20,6 +22,7 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 - **没有联网工具**：子插件列表不加载 `@deepseek-ai/dsh-tool-web`，因此不提供 `web_search` 或 `web_fetch`。
 - **没有可调用工具**：保留 `@deepseek-ai/dsh-tool-registry-native` 并显式配置 `allow: []`；其他宿主或插件贡献的工具也不会进入该预设。
 - **精简系统提示**：`persona` 使用专用前缀，`complete: true` 与 `includeRuntimeContext: false` 只保留该模式的系统提示。
+- **不附加运行元数据**：不加载 `latest-reminder`，不会每轮附带日期、星期、平台或语言；工作目录上下文以 `required: false` 配合 `includeRuntimeContext: false` 省略，不向模型提供本地路径。
 - **保留上下文压缩**：`compaction` 组加载 `compaction-basic` 与 `command-compact`，长对话可压缩，聊天记录里的上下文继续有效。
 - **插件页可识别**：提供中英文标题和说明、独立 SVG 图标与完整许可，安装后在 **Plugins** 页面可见；详情页直接使用本 README。
 
@@ -47,9 +50,11 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 | 文件、Shell、子代理等其他模型工具 | 不提供 | 原生注册表 `allow: []` 拦截所有可见工具 |
 | 模型提供商 | 由 DSH 当前配置决定 | 预设不保存密钥或修改模型设置 |
 | 上下文压缩 | 提供 | `compaction-basic` 自动压缩与 `command-compact` 手动命令 |
+| 日期／平台／语言提醒 | 不提供 | 不加载 `latest-reminder`；工作目录路径由 `required: false` 与 `includeRuntimeContext: false` 省略 |
 
 - `persona.complete: true` 只压缩系统提示，不会禁用工具；「无工具」由插件组成和空 `allow` 白名单保证。
 - 该预设不使用工具调用，但回答仍由 DSH 配置的模型服务生成；需要实时信息或无法核实的问题会明确说明无法联网核实。
+- 对话内容、专用系统提示以及上下文压缩产生的模型请求仍会发送给 DSH 当前配置的模型提供商，可能为云端；本预设只去掉了插件层显式附加的日期、平台、语言和工作目录元数据，不改变模型提供商自身的数据处理规则。
 - 把本 bundle 从某个已有会话中禁用或移除不会改写该会话保存的记录；如需纯聊天体验，请新建会话后选择本预设。
 
 ## 安装与兼容
@@ -74,7 +79,7 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 
 - **包清单**（`package.json`）：声明 `dsh.bundle.patch`、`engines.dsh`、包名、许可证与发布文件；通过 `exports` 暴露 locale 和图标供插件页读取。
 - **组合声明**（`cordis.patch.yml`）：用 `insert` 添加 `@deepseek-ai/dsh-agent-preset`；`config.plugins` 定义实际装载的子插件。
-- **运行时组成**：`persona`、`optional-working-directory-context`、`latest-reminder`、`tool-registry-native`（`allow: []`）与 `compaction` 组；压缩组包含 `compaction-basic`、`command-compact`。
+- **运行时组成**：`persona`、`optional-working-directory-context`（省略路径）、`tool-registry-native`（`allow: []`）与 `compaction` 组；压缩组包含 `compaction-basic`、`command-compact`。不加载 `latest-reminder`。
 - **展示资源**：`locale/en.json`、`locale/zh.json` 提供插件页 `meta.title` 与 `meta.description`；`icon.svg` 是原创 36×36 线性图标。
 - **许可与文档**：`README.md`、`LICENSE`（MIT）与 `LICENSE-DOCS`（CC BY 4.0）；本包没有 Host/Client 模块，所有内置插件由 DSH 自己提供和加载。
 
