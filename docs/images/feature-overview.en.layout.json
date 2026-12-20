@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "regions": [
+    {
+      "id": "hero",
+      "box": [
+        80,
+        38,
+        1220,
+        278
+      ]
+    },
+    {
+      "id": "feature-illustration-pill",
+      "box": [
+        1291,
+        69,
+        1506,
+        107
+      ]
+    },
+    {
+      "id": "preset-card",
+      "box": [
+        116,
+        312,
+        692,
+        736
+      ]
+    },
+    {
+      "id": "selected-preset",
+      "box": [
+        284,
+        412,
+        604,
+        536
+      ]
+    },
+    {
+      "id": "model-context",
+      "box": [
+        776,
+        316,
+        1484,
+        748
+      ]
+    },
+    {
+      "id": "conversation-only-badge",
+      "box": [
+        1289,
+        349,
+        1468,
+        381
+      ]
+    },
+    {
+      "id": "user-label",
+      "box": [
+        1400,
+        468,
+        1431,
+        497
+      ]
+    },
+    {
+      "id": "compaction-tile",
+      "box": [
+        864,
+        627,
+        1118,
+        714
+      ]
+    },
+    {
+      "id": "no-tools-tile",
+      "box": [
+        1212,
+        627,
+        1470,
+        714
+      ]
+    },
+    {
+      "id": "security-strip",
+      "box": [
+        116,
+        813,
+        969,
+        853
+      ]
+    },
+    {
+      "id": "author-credit",
+      "box": [
+        1218,
+        816,
+        1502,
+        852
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "text": "dsh-preset-chat-lite",
+      "region": "hero",
+      "box": [
+        92.0,
+        63.5,
+        299.0,
+        86.5
+      ]
+    },
+    {
+      "text": "Chat lite",
+      "region": "hero",
+      "box": [
+        88.0,
+        119.5,
+        426.0,
+        184.0
+      ]
+    },
+    {
+      "text": "Conversation and context compaction only — no tools for the model",
+      "region": "hero",
+      "box": [
+        92.0,
+        214.5,
+        975.0,
+        243.5
+      ]
+    },
+    {
+      "text": "Feature illustration",
+      "region": "feature-illustration-pill",
+      "box": [
+        1330.0,
+        80.5,
+        1492.0,
+        95.0
+      ]
+    },
+    {
+      "text": "New session · Choose a preset",
+      "region": "preset-card",
+      "box": [
+        164.0,
+        338.5,
+        494.0,
+        362.5
+      ]
+    },
+    {
+      "text": "Chat lite",
+      "region": "selected-preset",
+      "box": [
+        289.0,
+        438.0,
+        469.5,
+        472.5
+      ]
+    },
+    {
+      "text": "Conversation only · No tools",
+      "region": "selected-preset",
+      "box": [
+        290.0,
+        494.5,
+        578.0,
+        517.5
+      ]
+    },
+    {
+      "text": "Other built-in presets stay unchanged",
+      "region": "preset-card",
+      "box": [
+        191.0,
+        593.0,
+        558.5,
+        615.0
+      ]
+    },
+    {
+      "text": "A leaner model context",
+      "region": "model-context",
+      "box": [
+        790.0,
+        341.0,
+        1159.5,
+        367.5
+      ]
+    },
+    {
+      "text": "Conversation only",
+      "region": "conversation-only-badge",
+      "box": [
+        1299.0,
+        358.5,
+        1458.5,
+        378.0
+      ]
+    },
+    {
+      "text": "You",
+      "region": "user-label",
+      "box": [
+        1403.5,
+        478.5,
+        1426.5,
+        487.5
+      ]
+    },
+    {
+      "text": "Context compaction",
+      "region": "compaction-tile",
+      "box": [
+        868.0,
+        639.5,
+        1089.5,
+        663.5
+      ]
+    },
+    {
+      "text": "Automatic and manual",
+      "region": "compaction-tile",
+      "box": [
+        868.0,
+        679.0,
+        1068.5,
+        694.0
+      ]
+    },
+    {
+      "text": "No tool calls",
+      "region": "no-tools-tile",
+      "box": [
+        1216.0,
+        640.0,
+        1353.5,
+        658.0
+      ]
+    },
+    {
+      "text": "Web tools not loaded",
+      "region": "no-tools-tile",
+      "box": [
+        1216.0,
+        679.0,
+        1408.0,
+        694.0
+      ]
+    },
+    {
+      "text": "No runtime metadata added",
+      "region": "security-strip",
+      "box": [
+        171.0,
+        826.0,
+        442.5,
+        842.0
+      ]
+    },
+    {
+      "text": "No date, weekday, platform, or language reminders",
+      "region": "security-strip",
+      "box": [
+        471.5,
+        826.0,
+        949.5,
+        847.0
+      ]
+    },
+    {
+      "text": "By Liya · @feverZHONG",
+      "region": "author-credit",
+      "box": [
+        1250.0,
+        826.0,
+        1486.0,
+        848.0
+      ]
+    }
+  ]
+}
