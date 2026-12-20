@@ -1,5 +1,6 @@
 # 精简版聊天预设：基于内置 chat 预设，移除联网工具、日期/平台提醒并显式关闭全部工具调用。
-# 修改后需在插件管理中重新安装，新建会话并选择“精简版聊天”即可生效。
+# 同时提供独立的英文预设，不改变原中文预设的 id、显示名或模型提示。
+# 修改后需在插件管理中重新安装；新建会话并选择“精简版聊天”或 “Chat lite”即可生效。
 - insert:
     - id: preset-chat-lite
       name: '@deepseek-ai/dsh-agent-preset'
@@ -23,6 +24,41 @@
           # 空的 allow 列表让该预设不向模型提供任何工具，
           # 同时不加载 tool-web 或 latest-reminder，因此没有联网工具，
           # 也不会每轮附加日期、星期、平台或语言提醒。
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow: []
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+    - id: preset-chat-lite-en
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: chat-lite-en
+        name: Chat lite
+        description: >-
+          Conversation and context compaction only: web search, web fetch, and all model tool calls are disabled.
+        order: 7
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                This assistant is DeepSeek, created by DeepSeek. You are currently in Chat lite mode: web search, web fetch, and other tools are disabled, so you cannot access the internet or take actions. Answer using only the conversation and what you already know. If something needs real-time information or cannot be verified, say clearly that you cannot check it online.
+              complete: true
+              includeRuntimeContext: false
+          - id: optional-working-directory-context
+            name: '@deepseek-ai/dsh-working-directory-context'
+            config:
+              required: false
+          # Keep the same empty native allowlist and omitted reminder/web plugins as chat-lite.
           - id: tool-registry-native
             name: '@deepseek-ai/dsh-tool-registry-native'
             config:
