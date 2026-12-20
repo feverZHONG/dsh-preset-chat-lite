@@ -12,7 +12,7 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 
 ## 效果图
 
-![精简版聊天功能示意：在新建会话的预设选择中启用纯对话模式，只保留对话与上下文压缩，不加载联网工具也不提供工具调用](https://raw.githubusercontent.com/feverZHONG/dsh-preset-chat-lite/main/docs/images/feature-overview.png)
+![精简版聊天功能示意：在新建会话的预设选择中启用纯对话模式，只保留对话与上下文压缩，不加载联网工具、不提供工具调用，也不附加日期、星期、平台或语言等运行元数据提醒](https://raw.githubusercontent.com/feverZHONG/dsh-preset-chat-lite/main/docs/images/feature-overview.png)
 
 *功能示意图，非实际界面截图；实际界面和配色以安装后的 DSH 为准。*
 
