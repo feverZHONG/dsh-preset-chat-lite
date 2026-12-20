@@ -6,8 +6,6 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 >
 > **v2.1.0（2026-12-20）隐私收敛**：移除 `latest-reminder`，不再每轮向模型附加日期、星期、平台或语言元数据；仅保留对话、专用系统提示与上下文压缩。仍未引入任何可执行代码或第三方依赖。
 >
-> **v2.0.0（2026-12-19）适配 DSH 0.3.0-rc.4**：按包类型统一命名为 `@feverZHONG/dsh-preset-chat-lite`，与仓库和插件目录同名；预设 id `chat-lite`、Loader 行 `preset-chat-lite` 与显示名保持不变，功能与已有会话不受影响，旧安装需移除后按新标识重装。
->
 > 预设 id `chat-lite` · Loader 行 `preset-chat-lite` · 原生工具白名单为空
 
 ## 效果图
