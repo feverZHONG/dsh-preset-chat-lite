@@ -1,5 +1,7 @@
 # dsh-preset-chat-lite
 
+[简体中文](README.md) | [English](README.en.md)
+
 DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设选择器中添加「精简版聊天」，只保留对话与上下文压缩，不加载联网工具，也不向模型提供任何工具。
 
 > **分类：声明式 Agent 预设包（无 Host/Client 代码）· 会话与消息（`session`）**
