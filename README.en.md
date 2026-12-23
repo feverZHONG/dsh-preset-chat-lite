@@ -6,7 +6,7 @@ A declarative agent preset bundle for DeepSeek Harness (DSH). It adds two indepe
 
 > **Category: declarative agent preset bundle (no Host or Client code) · Sessions and messages (`session`)**
 >
-> **v2.2.0 (2026-12-20) Chinese and English presets**: Adds an independent English preset, `Chat lite` (ID `chat-lite-en`), with its own English display name, picker description, and dedicated system prompt. Its child plugins, tool surface, context compaction, and privacy boundaries match the Chinese preset. The original `chat-lite` keeps its ID, Chinese copy, prompt, and behavior unchanged. The package remains declarative, with no executable code or third-party dependencies.
+> **v2.2.1 (2026-12-24) DSH 0.3.0-rc.5 compatibility maintenance**: DSH 0.3.0-rc.5 is now the supported baseline, and `engines.dsh` is updated to `^0.3.0-rc.5`. Compared with rc.4 on npm, rc.5 leaves unchanged every declaration surface this bundle uses: `@deepseek-ai/dsh-agent-preset`, `dsh-persona`, `dsh-working-directory-context`, `dsh-tool-registry-native`, `dsh-compaction-basic`, `dsh-command-compact`, and the built-in `chat` preset declaration; only version numbers in package manifests changed. This is a compatibility-metadata patch: preset IDs, display names, system prompts, child-plugin composition, tool surface, and existing sessions are unchanged. The package remains declarative, with no executable code or third-party dependencies.
 >
 > Preset IDs `chat-lite` / `chat-lite-en` · Loader rows `preset-chat-lite` / `preset-chat-lite-en` · Native tool allowlist is empty
 
@@ -64,8 +64,8 @@ If the Plugins page still shows an old `@local/...` or `@feverZHONG/dsh-chat-lit
 | Item | Details |
 |:-----|:--------|
 | Package identifier | `@feverZHONG/dsh-preset-chat-lite` |
-| Runtime version | DSH 0.3.0-rc.4 |
-| `engines.dsh` | `^0.3.0-rc.4` |
+| Runtime version | DSH 0.3.0-rc.5 |
+| `engines.dsh` | `^0.3.0-rc.5` |
 | Package type | Pure declarative agent preset bundle (no Host or Client code) |
 | Preset ID / display name | `chat-lite` / 精简版聊天; `chat-lite-en` / Chat lite |
 | Loader row | `preset-chat-lite` / `preset-chat-lite-en` → `@deepseek-ai/dsh-agent-preset` |
