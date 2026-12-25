@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Chat lite presets",
-    "description": "Adds Chinese and English Chat lite agent presets: conversation-only modes with context compaction and no web tools or model-callable tools. Choose 精简版聊天 or Chat lite when starting a new session; existing sessions and the default preset are left unchanged."
+    "description": "Adds two independent presets, 精简版聊天 and Chat lite, for conversation and context compaction only, with no model-callable tools. Existing sessions and the default preset stay unchanged."
   }
 }

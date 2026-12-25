@@ -1,8 +1,8 @@
 {
   "name": "@feverZHONG/dsh-preset-chat-lite",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "private": true,
-  "description": "DSH 声明式 Agent 预设包：添加“精简版聊天”预设，只保留纯对话与上下文压缩，关闭联网搜索、网页抓取和全部工具调用。",
+  "description": "DSH 声明式 Agent 预设包：添加中文「精简版聊天」和英文「Chat lite」两个独立预设，只保留对话与上下文压缩，不提供任何模型工具。",
   "keywords": [
     "dsh",
     "dsh-plugin",
