@@ -8,7 +8,7 @@ Both keep conversation and context compaction only and expose no tools to the mo
 
 > **Category: declarative agent preset bundle (no Host or Client code) · Sessions and messages (`session`)**
 >
-> **v2.2.2 (2026-12-25) Documentation and description cleanup**: Simplified both READMEs and aligned the package, plugin-page, and repository descriptions. Preset declarations, system prompts, tool surface, and runtime behavior are unchanged.
+> **v2.2.3 (2026-12-27) DSH 0.4.0-rc.1 compatibility**: DSH 0.4.0-rc.1 is now the supported baseline, and `engines.dsh` is updated. Preset IDs, display names, system prompts, child-plugin composition, and the no-tools boundary are unchanged; automatic compaction uses DSH 0.4's new default thresholds.
 >
 > Preset IDs `chat-lite` / `chat-lite-en`
 
@@ -45,7 +45,7 @@ Both keep conversation and context compaction only and expose no tools to the mo
 | Item | Details |
 |:-----|:--------|
 | Package identifier | `@feverZHONG/dsh-preset-chat-lite` |
-| Runtime version / `engines.dsh` | DSH 0.3.0-rc.5 / `^0.3.0-rc.5` |
+| Runtime version / `engines.dsh` | DSH 0.4.0-rc.1 / `^0.4.0-rc.1` |
 | Package type | Pure declarative agent preset bundle with no Host or Client code; installed as a local directory, not published to npm |
 | Preset ID / display name | `chat-lite` / 精简版聊天; `chat-lite-en` / Chat lite |
 | Tool surface | No web, file, Shell, subagent, or other model tools |
