@@ -6,7 +6,7 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 
 > **分类：声明式 Agent 预设包（无 Host/Client 代码）· 会话与消息（`session`）**
 >
-> **v2.2.3（2026-12-27）DSH 0.4.0-rc.1 兼容维护**：以 DSH 0.4.0-rc.1 为支持基线，更新 `engines.dsh`。预设 id、显示名、系统提示、子插件组成与无工具边界不变；自动压缩随 DSH 0.4 采用新的默认阈值。
+> **v2.2.4（2026-12-30）DSH 0.4.0-rc.2 兼容维护**：以 DSH 0.4.0-rc.2 为支持基线，更新 `engines.dsh`。这只是支持基线更新：预设 id、显示名、系统提示、子插件组成、无工具边界与运行行为均未改变。
 >
 > 预设 id `chat-lite`／`chat-lite-en`
 
@@ -42,7 +42,7 @@ DeepSeek Harness（DSH）的声明式 Agent 预设包：在新建会话的预设
 | 项目 | 说明 |
 |:-----|:-----|
 | 包标识 | `@feverZHONG/dsh-preset-chat-lite` |
-| 运行版本／`engines.dsh` | DSH 0.4.0-rc.1／`^0.4.0-rc.1` |
+| 运行版本／`engines.dsh` | DSH 0.4.0-rc.2／`^0.4.0-rc.2` |
 | 包类型 | 纯声明式 Agent 预设 bundle，无 Host/Client 代码；作为本地目录安装，不发布到 npm |
 | 预设 id／显示名 | `chat-lite`／精简版聊天；`chat-lite-en`／Chat lite |
 | 工具面 | 无联网、文件、Shell、子代理或其他模型工具 |
